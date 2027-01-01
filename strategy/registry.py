@@ -112,6 +112,21 @@ _RECORDS: list[StrategyRecord] = [
     ),
 ]
 
+_RECORDS.append(StrategyRecord(
+    id="INDEX_DIP_IBS_V1", name="Index ETF dip-buying on Internal Bar Strength",
+    version="v1", lifecycle="REGISTERED", asset_class="etf", cadence="daily",
+    rationale=(
+        "Short-horizon reversal: an index ETF that closes near its daily low tends to "
+        "rise the next session. Long/cash, one-session hold, SPY/QQQ/IWM."
+    ),
+    status_reason=(
+        "Pre-registered and implemented; real-bar validation not yet run. Published "
+        "out-of-sample evidence (2013-2026, frictionless) is positive but decayed. "
+        "Planned as a 30% diversifying sleeve next to ETF_TREND_V1. Not tradeable."
+    ),
+    evidence="docs/strategies/INDEX_DIP_IBS_V1.md", data_ready="yes",
+))
+
 REGISTRY: dict[str, StrategyRecord] = {r.id: r for r in _RECORDS}
 
 
